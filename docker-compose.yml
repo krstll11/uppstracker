@@ -1,0 +1,63 @@
+# Запуск всего стека JobFlow: PostgreSQL + FastAPI + Vue (nginx).
+# Использование:
+#   docker compose up --build -d
+#   docker compose exec backend python -m app.scripts.seed_demo
+# Frontend: http://localhost:8080
+# Swagger:  http://localhost:8010/docs
+#
+# Порты 8010 и 8080 выбраны, чтобы не конфликтовать с локальными 8000/5173/5432.
+# Для продакшена обязательно задайте собственный SECRET_KEY и POSTGRES_PASSWORD.
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: jobflow
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d jobflow"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+    ports:
+      - "5433:5432"
+
+  backend:
+    build:
+      context: ./back
+    restart: unless-stopped
+    environment:
+      APP_NAME: JobFlow API
+      ENVIRONMENT: production
+      DATABASE_URL: postgresql+asyncpg://postgres:${POSTGRES_PASSWORD:-postgres}@db:5432/jobflow
+      SECRET_KEY: ${SECRET_KEY:-change-me-in-production-use-a-long-random-string}
+      JWT_ALGORITHM: HS256
+      ACCESS_TOKEN_EXPIRE_MINUTES: 1440
+      CORS_ORIGINS: http://localhost:8080,http://127.0.0.1:8080
+      SCHEDULER_ENABLED: "true"
+      NOTIFICATION_INTERVAL_SECONDS: 60
+      RATE_LIMIT_ENABLED: "true"
+      LOGIN_RATE_LIMIT: 10/minute
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8010:8000"
+
+  frontend:
+    build:
+      context: ./front
+      args:
+        VITE_API_BASE_URL: /api/v1
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "8080:80"
+
+volumes:
+  pgdata:

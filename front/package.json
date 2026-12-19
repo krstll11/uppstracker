@@ -1,0 +1,32 @@
+{
+  "name": "jobflow-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "JobFlow — веб-интерфейс системы управления процессом поиска работы",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "lint": "eslint ."
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.1.0",
+    "axios": "^1.7.9",
+    "dayjs": "^1.11.13",
+    "lucide-vue-next": "^0.469.0",
+    "pinia": "^3.0.0",
+    "vue": "^3.5.13",
+    "vue-router": "^4.5.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.17.0",
+    "@vitejs/plugin-vue": "^5.2.1",
+    "eslint": "^9.17.0",
+    "eslint-plugin-vue": "^9.32.0",
+    "globals": "^15.14.0",
+    "playwright-core": "^1.49.1",
+    "prettier": "^3.4.2",
+    "vite": "^6.0.7"
+  }
+}

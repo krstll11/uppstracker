@@ -1,0 +1,53 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+*.egg-info/
+
+# Environment variables (в репозиторий попадает только .env.example)
+.env
+.env.*
+!.env.example
+
+# Node.js / frontend
+node_modules/
+dist/
+dist-ssr/
+.vite/
+*.local
+.eslintcache
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Артефакты тестов и скриншоты
+front/screenshots/
+front/pmi-shots/
+front/e2e-failure.png
+back/e2e-failure.png
+playwright-report/
+test-results/
+coverage/
+
+# Документация и материалы (Word, PDF, временные файлы Office)
+docs/
+docs_tools/
+*.docx
+*.doc
+*.pdf
+~$*
+*.tmp
+
+# IDE и ОС
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

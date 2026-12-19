@@ -1,0 +1,10 @@
+node_modules
+dist
+.env
+.env.local
+e2e
+screenshots
+e2e-failure.png
+README.md
+Dockerfile
+.dockerignore
